@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MarketMate AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f4f8f7;--card:#fff;--ink:#12201e;--mute:#5d6f6c;--line:#d5e2df;--brand:#0b6b63;--brand-ink:#fff;--pop:#e8a400;--soft:#e3f2ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1716;--card:#15231f;--ink:#e6f1ee;--mute:#93a9a4;--line:#27403b;--brand:#3fb8aa;--brand-ink:#06201c;--pop:#f2b705;--soft:#1b332e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1716;--card:#15231f;--ink:#e6f1ee;--mute:#93a9a4;--line:#27403b;--brand:#3fb8aa;--brand-ink:#06201c;--pop:#f2b705;--soft:#1b332e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}
+h1{font-size:1.9rem;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--brand)}
+header p{margin:4px 0 0;color:var(--mute)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;max-width:760px;margin:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button[aria-selected=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+main{max-width:760px;margin:auto;padding:4px 16px 48px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.out{white-space:pre-wrap;margin-top:12px}
+.item{border-left:4px solid var(--pop);background:var(--soft);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:10px;white-space:pre-wrap}
+.item small{display:block;color:var(--mute);margin-bottom:2px}
+.seg{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.seg b{display:block}
+.note{color:var(--mute);font-size:.85rem}
+.warn{color:#b3261e;font-size:.9rem;margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis div{background:var(--soft);border-radius:10px;padding:10px}
+.kpis b{font-size:1.4rem;display:block}
+.kpis span{font-size:.8rem;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+ul{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Market<span>Mate</span> AI</h1>
+<p id="hello">Your marketing team, without the agency bill.</p>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+
+<section id="profile">
+<div class="card">
+<h2>Business profile</h2>
+<label for="bname">Business name</label><input id="bname" placeholder="e.g. Maple Street Café">
+<div class="row">
+<div><label for="btype">Type</label><select id="btype"><option>Café</option><option>Restaurant</option><option>Local shop</option><option>Home-based business</option><option>Salon or studio</option></select></div>
+<div><label for="bcity">Location</label><input id="bcity" placeholder="City or neighbourhood"></div>
+</div>
+<label for="baud">Target audience</label><input id="baud" placeholder="e.g. students, young families, office workers">
+<label for="bbudget">Monthly marketing budget</label><select id="bbudget"><option>Under $50</option><option>$50–$200</option><option>$200–$500</option><option>Over $500</option></select>
+</div>
+<div class="card">
+<h2>Product or service</h2>
+<label for="pname">Name</label><input id="pname" placeholder="e.g. Cold brew subscription">
+<label for="pdesc">What makes it special?</label><textarea id="pdesc" placeholder="Short description, price, what customers love"></textarea>
+<button class="btn" id="save">Save profile</button>
+<p class="note" id="saved" role="status"></p>
+</div>
+</section>
+
+<section id="content">
+<div class="card">
+<h2>Captions and promo text</h2>
+<div class="row">
+<div><label for="cplat">Platform</label><select id="cplat"><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>X / Twitter</option></select></div>
+<div><label for="ctone">Tone</label><select id="ctone"><option>Friendly</option><option>Playful</option><option>Premium</option><option>Urgent</option></select></div>
+</div>
+<button class="btn" id="gen-cap">Write 3 captions</button>
+<div id="o-cap" class="out"></div>
+</div>
+</section>
+
+<section id="campaign">
+<div class="card">
+<h2>Campaign planner</h2>
+<div class="row">
+<div><label for="cgoal">Goal</label><select id="cgoal"><option>Get new customers</option><option>Bring back past customers</option><option>Sell more of one product</option><option>Fill a quiet day</option></select></div>
+<div><label for="cdur">Length</label><select id="cdur"><option>1 week</option><option>2 weeks</option><option>1 month</option></select></div>
+</div>
+<button class="btn" id="gen-camp">Plan my campaign</button>
+<div id="o-camp" class="out"></div>
+</div>
+<div class="card">
+<h2>Offers and discounts</h2>
+<p class="note">Ideas sized to your budget that protect your margin.</p>
+<button class="btn alt" id="gen-offer">Suggest offers</button>
+<div id="o-offer" class="out"></div>
+</div>
+</section>
+
+<section id="customers">
+<div class="card">
+<h2>Customer segments</h2>
+<p class="note">Who is most likely to buy, and how to reach them.</p>
+<button class="btn" id="gen-seg">Find my customer groups</button>
+<div id="o-seg" class="out"></div>
+</div>
+</section>
+
+<section id="analytics">
+<div class="card">
+<h2>Campaign performance</h2>
+<p class="note">Sample numbers. Edit them to match your own results.</p>
+<div class="scroll"><table id="atable"></table></div>
+<div class="kpis" style="margin-top:14px" id="kpis"></div>
+<svg id="chart" viewBox="0 0 400 170" role="img" aria-label="Reach and sales by week"></svg>
+<button class="btn" id="gen-imp">Suggest improvements</button>
+<div id="o-imp" class="out"></div>
+</div>
+</section>
+
+<section id="biz">
+<div class="card"><h2>Who it's for</h2>
+<p>Cafés, shops, restaurants and home-based sellers with no marketing staff and under $500 a month to spend.</p></div>
+<div class="card"><h2>How it earns</h2>
+<ul><li><b>Free:</b> profile, 5 captions a month</li><li><b>Starter, $9/mo:</b> unlimited content, one campaign plan</li><li><b>Growth, $24/mo:</b> segments, analytics, improvement tips</li></ul></div>
+<div class="card"><h2>How owners benefit</h2>
+<ul><li>Posts in minutes, not hours</li><li>No agency retainer (typically $500+ a month)</li><li>Learns what works for their own customers</li></ul></div>
+<div class="card"><h2>Competitors</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Agency</th><th>Canva</th><th>MarketMate</th></tr>
+<tr><td>Cost</td><td>High</td><td>Low</td><td>Low</td></tr>
+<tr><td>Writes content</td><td>Yes</td><td>Partly</td><td>Yes</td></tr>
+<tr><td>Campaign plans</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Customer insight</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Setup time</td><td>Weeks</td><td>Hours</td><td>Minutes</td></tr>
+</table></div></div>
+<div class="card"><h2>How it grows</h2>
+<p>Start with food and retail. Add templates per business type, then more channels (email, Google Business), then partnerships with local business associations and payment providers.</p></div>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const TABS=[["profile","Profile"],["content","Content"],["campaign","Campaigns"],["customers","Customers"],["analytics","Analytics"],["biz","Business case"]];
+const nav=$("#tabs");
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+}
+TABS.forEach(([id,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.id=id;b.setAttribute("role","tab");b.onclick=()=>show(id);nav.appendChild(b)});
+show(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):"profile");
+
+const F=["bname","btype","bcity","baud","bbudget","pname","pdesc"];
+function prof(){const o={};F.forEach(k=>o[k]=$("#"+k).value.trim());return o}
+try{const s=JSON.parse(localStorage.getItem("mm_profile")||"null");if(s){F.forEach(k=>{if(s[k])$("#"+k).value=s[k]});greet()}}catch(e){}
+function greet(){const n=$("#bname").value.trim();if(n)$("#hello").textContent="Welcome back, "+n+"."}
+$("#save").onclick=()=>{
+  if(!$("#bname").value.trim()){$("#saved").textContent="Add a business name first.";return}
+  try{localStorage.setItem("mm_profile",JSON.stringify(prof()))}catch(e){}
+  greet();$("#saved").textContent="Saved. Head to Content to write your first captions."
+};
+
+let sample;
+(async()=>{try{sample=await claude.use("sample")}catch(e){sample=null}})();
+
+function need(){const p=prof();if(!p.bname||!p.pname){show("profile");$("#saved").textContent="Add your business name and a product first.";return null}return p}
+const ctx=p=>`Business: ${p.bname} (${p.btype}, ${p.bcity||"local"}). Audience: ${p.baud||"local customers"}. Budget: ${p.bbudget}. Product: ${p.pname}. Details: ${p.pdesc||"none"}.`;
+
+async function run(btn,out,prompt,fallback,render,json){
+  const p=need();if(!p)return;
+  btn.disabled=true;const t=btn.textContent;btn.textContent="Thinking…";out.textContent="";
+  let res;
+  try{
+    if(!sample)throw 0;
+    res=json?await sample.json(ctx(p)+"\n"+prompt):(await sample(ctx(p)+"\n"+prompt)).text;
+  }catch(e){
+    res=fallback(p);
+    const w=document.createElement("div");w.className="note";w.textContent="Showing template ideas. Connect AI to get ideas tailored to your business.";out.appendChild(w);
+  }
+  render(res,out);btn.disabled=false;btn.textContent=t;
+}
+function items(list,out){list.forEach(x=>{const d=document.createElement("div");d.className="item";const s=document.createElement("small");s.textContent=x.label||"";d.appendChild(s);d.appendChild(document.createTextNode(x.text));out.appendChild(d)})}
+
+$("#gen-cap").onclick=e=>run(e.target,$("#o-cap"),
+`Write 3 ${$("#cplat").value} captions in a ${$("#ctone").value.toLowerCase()} tone to promote this product. Include emojis and hashtags suited to the platform. Return JSON: [{"label":"short angle","text":"caption"}]`,
+p=>[{label:"Intro",text:`New at ${p.bname}: ${p.pname}. ${p.pdesc||"Made with care, just for you."}\nCome try it this week! #${p.bname.replace(/\W/g,"")} #shoplocal`},
+{label:"Social proof",text:`Our regulars can't stop talking about ${p.pname}. Find out why. Tag a friend who needs this.`},
+{label:"Call to action",text:`${p.pname} is waiting at ${p.bname}${p.bcity?" in "+p.bcity:""}. Stop by today, we'd love to see you.`}],
+items,true);
+
+$("#gen-camp").onclick=e=>run(e.target,$("#o-camp"),
+`Plan a ${$("#cdur").value} marketing campaign. Goal: ${$("#cgoal").value}. Give a campaign name and a week-by-week plan with channels, post ideas and one measurable target, suited to the budget. Return JSON: [{"label":"Week or title","text":"details"}]`,
+p=>[{label:"Campaign name",text:`${p.pname} Launch at ${p.bname}`},
+{label:"Week 1: Tease",text:"Post 3 teaser photos or short videos. Ask followers to guess what's coming."},
+{label:"Week 2: Launch",text:"Announce with a limited-time offer. Share in local community groups and WhatsApp status."},
+{label:"Week 3: Proof",text:"Repost customer photos and reviews. Run a simple 'tag a friend' giveaway."},
+{label:"Target",text:"Gain 50 new followers and 20 redeemed offers."}],items,true);
+
+$("#gen-offer").onclick=e=>run(e.target,$("#o-offer"),
+`Recommend 3 promotional offers or discounts that protect margin and fit the budget. Return JSON: [{"label":"offer name","text":"how it works and why it suits this business"}]`,
+p=>[{label:"Bundle deal",text:`Pair ${p.pname} with a best-seller at a small discount. Raises average order size.`},
+{label:"Loyalty stamp",text:"Buy 5, get the 6th free. Brings customers back."},
+{label:"Quiet-hour offer",text:"10% off between 2 and 5 pm on weekdays. Fills slow periods."}],items,true);
+
+$("#gen-seg").onclick=e=>run(e.target,$("#o-seg"),
+`Identify 3 potential customer groups. For each give: size estimate (small/medium/large), what they want, best channel and a message hook. Return JSON: [{"label":"group name","text":"details"}]`,
+p=>[{label:"Nearby workers",text:"Large. Want quick, reliable options. Best channel: Google Maps and Instagram. Hook: 'Ready in 5 minutes.'"},
+{label:"Local families",text:"Medium. Want value and variety. Best channel: Facebook groups and WhatsApp. Hook: 'Family bundle.'"},
+{label:"Young adults",text:"Medium. Want shareable, trendy finds. Best channel: Instagram and TikTok. Hook: 'Tag your crew.'"}],
+(l,o)=>l.forEach(x=>{const d=document.createElement("div");d.className="seg";const b=document.createElement("b");b.textContent=x.label;d.appendChild(b);d.appendChild(document.createTextNode(x.text));o.appendChild(d)}),true);
+
+const DATA=[{w:"Week 1",reach:420,clicks:31,sales:6},{w:"Week 2",reach:760,clicks:58,sales:11},{w:"Week 3",reach:690,clicks:49,sales:14},{w:"Week 4",reach:1120,clicks:96,sales:22}];
+function drawA(){
+  const t=$("#atable");t.textContent="";
+  const hr=t.insertRow();["Week","Reach","Clicks","Sales"].forEach(h=>{const c=document.createElement("th");c.textContent=h;hr.appendChild(c)});
+  DATA.forEach((r,i)=>{const tr=t.insertRow();tr.insertCell().textContent=r.w;["reach","clicks","sales"].forEach(k=>{const c=tr.insertCell();const inp=document.createElement("input");inp.type="number";inp.min=0;inp.value=r[k];inp.setAttribute("aria-label",r.w+" "+k);inp.style.padding="4px";inp.oninput=()=>{r[k]=Math.max(0,+inp.value||0);kp()};c.appendChild(inp)})});
+  kp()
+}
+function kp(){
+  const s=k=>DATA.reduce((a,r)=>a+r[k],0);
+  const conv=s("clicks")?(s("sales")/s("clicks")*100).toFixed(1):"0";
+  const k=$("#kpis");k.textContent="";
+  [["Reach",s("reach")],["Clicks",s("clicks")],["Sales",s("sales")]].forEach(([l,v])=>{const d=document.createElement("div");const b=document.createElement("b");b.textContent=v;const sp=document.createElement("span");sp.textContent=l;d.append(b,sp);k.appendChild(d)});
+  const c=$("#chart");const mx=Math.max(1,...DATA.map(r=>r.reach));let h="";
+  DATA.forEach((r,i)=>{const x=20+i*95,bh=r.reach/mx*110,sh=Math.max(2,r.sales/Math.max(1,Math.max(...DATA.map(q=>q.sales)))*110);
+    h+=`<rect x="${x}" y="${130-bh}" width="36" height="${bh}" rx="4" fill="var(--brand)"/><rect x="${x+40}" y="${130-sh}" width="36" height="${sh}" rx="4" fill="var(--pop)"/><text x="${x+38}" y="148" text-anchor="middle" font-size="11" fill="var(--mute)">${r.w}</text>`});
+  h+=`<rect x="20" y="158" width="9" height="9" fill="var(--brand)"/><text x="33" y="166" font-size="10" fill="var(--mute)">Reach</text><rect x="80" y="158" width="9" height="9" fill="var(--pop)"/><text x="93" y="166" font-size="10" fill="var(--mute)">Sales (conversion ${conv}%)</text>`;
+  c.innerHTML=h
+}
+drawA();
+$("#gen-imp").onclick=e=>run(e.target,$("#o-imp"),
+`Weekly results (reach, clicks, sales): ${JSON.stringify(DATA)}. Suggest 3 specific improvements based on these results. Return JSON: [{"label":"what to change","text":"why and how"}]`,
+p=>{const best=DATA.reduce((a,b)=>b.sales/b.clicks>a.sales/a.clicks?b:a);return[
+{label:"Repeat what worked",text:`${best.w} converted best. Reuse its post style and offer.`},
+{label:"Fix the click-to-sale gap",text:"Make the offer visible on the first screen visitors see and add one clear call to action."},
+{label:"Grow reach",text:"Post at the same time each day and ask customers to tag you."}]},items,true);
+</script>
+</body>
+</html>
